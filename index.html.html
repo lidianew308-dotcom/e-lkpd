@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E-LKPD Dapur Pecahan</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3f6;--cd:#fff;--tx:#4a1f37;--mu:#8f6479;--pk:#e0527e;--hd:#8b2e5a;--so:#ffe3ec;--ln:#f2b8cc;--ok:#1f8a70;--okb:#e1f4ee;--no:#c9473f;--nob:#fde7dc;--cr:#fff0f3;--bk:#b5651d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1220;--cd:#3a1b2d;--tx:#fbe7ee;--mu:#d9a8bc;--hd:#ffb3cb;--so:#4a2338;--ln:#6b3550;--okb:#17352e;--ok:#5fd0b0;--nob:#4a2527;--no:#ff9a92;--cr:#4a2338}}
+:root[data-theme="dark"]{--bg:#2a1220;--cd:#3a1b2d;--tx:#fbe7ee;--mu:#d9a8bc;--hd:#ffb3cb;--so:#4a2338;--ln:#6b3550;--okb:#17352e;--ok:#5fd0b0;--nob:#4a2527;--no:#ff9a92;--cr:#4a2338}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2{font-family:Fraunces,Georgia,serif;color:var(--hd);line-height:1.15;margin:0}
+.w{max-width:820px;margin:0 auto;padding:0 16px}
+.hero{padding:34px 0 22px;text-align:center}
+.hero h1{font-size:clamp(34px,8vw,56px);font-weight:900}
+.hero p{max-width:520px;margin:10px auto 0;color:var(--mu)}
+.hero .big{font-size:64px;display:inline-block;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px) rotate(6deg)}}
+.id{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.id input{flex:1 1 200px;font:inherit;padding:10px 14px;border:2px solid var(--ln);border-radius:14px;background:var(--cd);color:var(--tx)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;border-bottom:2px dashed var(--ln)}
+.bar .in{display:flex;align-items:center;gap:12px}
+.rk{font-weight:800;white-space:nowrap}
+.tr{flex:1;height:16px;border-radius:99px;background:var(--so);position:relative}
+.tr i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--pk);transition:width .5s}
+.tr span{position:absolute;top:-9px;font-size:22px;transform:translateX(-50%);transition:left .5s}
+.xp{font-weight:800;color:var(--pk);white-space:nowrap}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}
+.note{background:var(--cd);border:2px solid var(--ln);border-radius:20px 20px 20px 4px;padding:14px 18px}
+.note b{font-family:Fraunces,serif;color:var(--hd);font-size:19px}
+.note ul{margin:6px 0 0;padding-left:20px}
+.rc{position:relative;background:var(--cd);border:2px solid var(--ln);border-radius:28px 28px 28px 6px;margin:38px 0;padding:34px 20px 18px;box-shadow:6px 6px 0 var(--so)}
+.rc>h2{font-size:26px;padding-right:90px}
+.rc>.rb{position:absolute;top:-16px;left:18px;background:var(--hd);color:#fff6f8;font-weight:800;padding:3px 16px;border-radius:99px;font-size:15px}
+.rc>.lead{color:var(--mu);margin:6px 0 12px}
+.stamp{position:absolute;top:14px;right:14px;border:3px solid var(--ok);color:var(--ok);font:900 15px Fraunces,serif;padding:3px 10px;border-radius:10px;transform:rotate(8deg);display:none}
+.rc.done .stamp{display:block;animation:st .4s}
+@keyframes st{from{transform:scale(2.4) rotate(-12deg);opacity:0}}
+.q{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:14px 0;border-top:1px dashed var(--ln)}
+.qn{width:30px;height:30px;border-radius:50%;background:var(--so);color:var(--hd);display:grid;place-items:center;font-weight:800;font-size:14px}
+.qt{font-size:19px}
+.ans{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.ans input{font:700 18px Nunito,sans-serif;text-align:center;border:2px solid var(--ln);border-radius:12px;background:var(--cr);color:var(--tx);width:64px;padding:6px 2px}
+.ans .fi{display:inline-flex;flex-direction:column;gap:2px}
+.ans .fi input{width:64px;padding:3px 2px}
+.ans .fi input:first-child{border-bottom:3px solid var(--tx)}
+.ans small{color:var(--mu);font-size:13px}
+button{font:800 15px Nunito,sans-serif;border:0;border-radius:99px;padding:9px 18px;cursor:pointer;background:var(--pk);color:#fff}
+button.g{background:var(--so);color:var(--hd)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hd);outline-offset:2px}
+.fb{grid-column:2;border-radius:14px;padding:8px 14px;display:none}
+.fb.ok{display:block;background:var(--okb);color:var(--ok);font-weight:700}
+.fb.no{display:block;background:var(--nob);color:var(--no);font-weight:700}
+.fb.hn{display:block;background:var(--so);color:var(--hd)}
+.q.ok .qn{background:var(--ok);color:#fff}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15;font-weight:800;font-size:.9em}
+.f b{border-bottom:2px solid currentColor;padding:0 4px}
+.m{font-weight:800;margin-left:3px}
+.lab{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center;padding:6px 0}
+.lab svg{width:230px;height:230px;touch-action:manipulation}
+.lab path{stroke:var(--bk);stroke-width:3;stroke-linejoin:round;cursor:pointer;transition:fill .15s}
+.lab .ctl{flex:1 1 220px;display:flex;flex-direction:column;gap:10px}
+.cnt{display:flex;align-items:center;gap:10px;font-weight:800}
+.cnt button{width:40px;height:40px;padding:0;font-size:22px}
+.tg{background:var(--so);border-radius:16px;padding:10px 14px;font-size:20px}
+.rf textarea{width:100%;font:inherit;border:2px solid var(--ln);border-radius:14px;padding:10px;background:var(--cr);color:var(--tx);min-height:76px;margin:6px 0 12px}
+.cert{background:var(--cd);border:4px double var(--hd);border-radius:20px;padding:26px 18px;text-align:center;margin:38px 0}
+.cert h2{font-size:30px}
+.cert .nm{font:900 32px Fraunces,serif;color:var(--pk);margin:10px 0;word-break:break-word}
+.cert textarea{width:100%;height:84px;font:inherit;font-size:14px;border:2px solid var(--ln);border-radius:12px;background:var(--cr);color:var(--tx);padding:8px;margin-top:12px}
+.cf{position:fixed;pointer-events:none;font-size:26px;z-index:9;animation:cf 1s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}.hero .big{animation:none}html{scroll-behavior:auto}}
+@media print{body.pc>*:not(.pw),.pw>*:not(.cert),.np{display:none!important}.cert{margin:0}}
+.ft{text-align:center;color:var(--mu);font-size:14px;padding:6px 0 30px}
+</style></head><body>
+<div class="w pw">
+<header class="hero np"><span class="big">🧑‍🍳</span>
+<h1>Dapur Pecahan</h1>
+<p>E-LKPD Matematika SMP Kelas 7. Kamu adalah koki magang di toko kue Si Kue. Selesaikan 6 resep, kumpulkan poin, dan raih gelar Master Pecahan!</p>
+<div class="id"><input id="nm" placeholder="Nama kamu" autocomplete="name"><input id="kl" placeholder="Kelas, contoh: 7A"></div></header>
+<div class="bar np"><div class="in"><span class="rk" id="rk">🥄 Koki Magang</span><div class="tr"><i id="fl" style="width:0"></i><span id="ck" style="left:0">🍰</span></div><span class="xp" id="xp">0 poin</span></div></div>
+<div class="info np">
+<div class="note"><b>Tujuan belajar</b><ul><li>Mengubah pecahan campuran dan tak wajar.</li><li>Menjumlah dan mengurang pecahan.</li><li>Mengali dan membagi pecahan.</li><li>Menyelesaikan soal cerita.</li></ul></div>
+<div class="note"><b>Cara main</b><ul><li>Kotak kiri = bilangan bulat (kosongkan jika tidak ada). Kotak atas = pembilang, kotak bawah = penyebut. Contoh 3¼: bulat 3, atas 1, bawah 4.</li><li>Jawaban harus sudah paling sederhana.</li><li>Benar = 10 poin. Pakai 💡 petunjuk = 5 poin.</li><li>Salah? Coba lagi sampai benar.</li></ul></div></div>
+<main id="app" class="np"></main>
+<section class="cert" id="cert"><h2>Sertifikat Koki Pecahan</h2><p>Diberikan kepada</p><div class="nm" id="cn">Nama belum diisi</div><p id="cr">Selesaikan resep untuk mendapat gelar.</p>
+<div class="np"><button id="pr">🖨️ Cetak sertifikat</button> <button class="g" id="cp">📋 Salin hasil untuk guru</button><textarea id="rs" readonly aria-label="Hasil untuk guru"></textarea></div></section>
+<p class="ft np">Dibuat dengan 💗 oleh Lidia Monika untuk belajar pecahan. Kemajuanmu tersimpan di perangkat ini.</p>
+</div>
+<script>
+const $=s=>document.querySelector(s),gcd=(a,b)=>b?gcd(b,a%b):a;
+const K='lkpd-dapur-pecahan-v1';let st={nm:'',kl:'',it:{},rf:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const fr=(n,d)=>`<span class="f"><b>${n}</b><span>${d}</span></span>`;
+const tk=s=>s.replace(/(\d+)_(\d+)\/(\d+)/g,(_,w,n,d)=>`<span class="m">${w}</span>${fr(n,d)}`).replace(/(\d+)\/(\d+)/g,(_,n,d)=>fr(n,d));
+const R=[
+['Resep 1','Mengenal Pecahan','Pakai Lab Kue untuk melihat pecahan, lalu ubah bentuknya.',[
+['i','Ubah 3_1/4 menjadi pecahan tak wajar.',[0,13,4],'Rumus: (bulat × penyebut + pembilang) ÷ penyebut. Hitung 3 × 4 + 1.'],
+['i','Ubah 4_2/3 menjadi pecahan tak wajar.',[0,14,3],'Hitung 4 × 3 + 2, penyebutnya tetap.'],
+['m','Ubah 19/4 menjadi pecahan campuran.',[4,3,4],'Bagi 19 dengan 4. Hasil bagi jadi bilangan bulat, sisanya jadi pembilang.']]],
+['Resep 2','Jumlah & Kurang Pecahan Biasa','Samakan penyebut dengan KPK dulu.',[
+['m','1/3 + 1/6 =',[0,1,2],'KPK 3 dan 6 adalah 6. Ubah 1/3 menjadi 2/6.'],
+['m','3/4 + 1/8 =',[0,7,8],'KPK 4 dan 8 adalah 8.'],
+['m','5/6 − 1/4 =',[0,7,12],'KPK 6 dan 4 adalah 12.'],
+['m','7/10 − 2/5 =',[0,3,10],'Ubah 2/5 menjadi 4/10, lalu sederhanakan hasilnya.']]],
+['Resep 3','Jumlah & Kurang Pecahan Campuran','Pisahkan bulat dan pecahan, atau ubah ke tak wajar.',[
+['m','1_1/2 + 2_1/4 =',[3,3,4],'Bulat: 1 + 2. Pecahan: 1/2 + 1/4.'],
+['m','2_2/3 + 1_1/2 =',[4,1,6],'Pecahan: 4/6 + 3/6 = 7/6. Jadikan campuran lagi!'],
+['m','5 − 2_1/3 =',[2,2,3],'Pinjam 1 dari 5. Jadi 5 = 4 dan 3/3.'],
+['m','3_1/4 − 1_3/4 =',[1,1,2],'Ubah ke tak wajar: 13/4 − 7/4.']]],
+['Resep 4','Kali & Bagi Pecahan Biasa','Kali: atas kali atas, bawah kali bawah. Bagi: balik pecahan kedua.',[
+['m','2/3 × 3/4 =',[0,1,2],'2 × 3 = 6 dan 3 × 4 = 12. Sederhanakan.'],
+['m','3/5 × 5/9 =',[0,1,3],'Hasil awal 15/45. Sederhanakan.'],
+['m','3/4 ÷ 1/8 =',[6,0,1],'Ubah menjadi 3/4 × 8/1.'],
+['m','5/6 ÷ 5/12 =',[2,0,1],'Ubah menjadi 5/6 × 12/5.']]],
+['Resep 5','Campuran & Soal Cerita','Ubah campuran ke tak wajar dulu. Baca ceritanya pelan-pelan.',[
+['m','1_1/2 × 2_1/3 =',[3,1,2],'Ubah menjadi 3/2 × 7/3.'],
+['m','2_1/4 ÷ 1_1/2 =',[1,1,2],'Ubah menjadi 9/4 × 2/3.'],
+['m','🍪 Satu resep kue butuh 2_1/2 cangkir tepung. Untuk 3 resep, berapa cangkir tepung?',[7,1,2],'Hitung 5/2 × 3.'],
+['m','🧁 Lidia punya 3_1/2 kg gula. Terpakai 1_3/4 kg. Berapa kg sisanya?',[1,3,4],'Hitung 14/4 − 7/4.'],
+['m','🎀 Pita 5 m dipotong tiap 1_1/4 m. Berapa potong pita yang jadi?',[4,0,1],'Hitung 5 ÷ 5/4 = 5 × 4/5.']]]];
+const LT=[[3,4],[5,8],[2,3]],RK=[[0,'Koki Magang','🥄'],[40,'Koki Muda','🧁'],[100,'Koki Handal','🍰'],[170,'Koki Bintang','⭐'],[210,'Master Pecahan','👑']];
+const OK=['Mantap! 🎉','Tepat sekali! 🤩','Si Kue bangga padamu! 🥰','Sempurna! 💯','Yeay, benar! 🥳'],NO=['Belum tepat. Coba lagi, ya! 🥺','Hampir! Cek hitunganmu lagi 🙈','Waduh, kepleset. Semangat! 💪'];
+let n=0,tot=3;const ids=[];
+let h='';
+R.forEach((r,ri)=>{let b='';
+ if(ri==0)b=`<div class="lab" id="lab"></div>`;
+ r[3].forEach(q=>{const id='q'+(n++);ids.push([id,ri]);
+  b+=`<div class="q" id="${id}"><div class="qn">${n+3}</div><div class="qt">${tk(q[1])}</div><div class="ans"><input class="w1" inputmode="numeric" aria-label="Bulat" placeholder="bulat" style="${q[0]=='i'?'display:none':''}"><span class="fi"><input class="a" inputmode="numeric" aria-label="Pembilang" placeholder="atas"><input class="b" inputmode="numeric" aria-label="Penyebut" placeholder="bawah"></span><button class="ck">Cek ✔</button><button class="g hn">💡 Petunjuk</button></div><div class="fb"></div></div>`;tot++});
+ h+=`<section class="rc" id="r${ri}"><span class="rb">${r[0]}</span><h2>${r[1]}</h2><span class="stamp">LULUS ✓</span><p class="lead">${r[2]}</p>${b}</section>`});
+h+=`<section class="rc rf" id="r5"><span class="rb">Resep 6</span><h2>Catatan Lidia</h2><p class="lead">Tulis dengan kata-katamu sendiri. Tidak ada nilai salah.</p><label>Langkah mana yang paling sulit buatmu?<textarea data-k="a"></textarea></label><label>Tulis satu tips untuk dirimu sendiri saat mengerjakan pecahan.<textarea data-k="b"></textarea></label></section>`;
+$('#app').innerHTML=h;
+const items=[];R.forEach((r,ri)=>r[3].forEach(q=>items.push(q)));
+function boom(e){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=e.getBoundingClientRect();['🎉','✨','🍓','⭐','🧁','🍰','💖','🎊'].forEach((c,i)=>{const s=document.createElement('span');s.className='cf';s.textContent=c;s.style.left=r.left+r.width/2+'px';s.style.top=r.top+'px';const a=i/8*6.28;s.style.setProperty('--dx',Math.cos(a)*90+'px');s.style.setProperty('--dy',Math.sin(a)*90-30+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1000)})}
+const num=v=>v.trim()===''?0:parseInt(v,10);
+function judge(q,w,a,b){const[W,N,D]=q[2],d=b||1;if((w*d+a)*D!==(W*D+N)*d)return[0];
+ if(q[0]=='i'){if(w>0)return[2,'Nilainya benar. Tulis sebagai pecahan tak wajar, kosongkan kotak bulat.'];if(gcd(a,d)!=1)return[2,'Nilainya benar, tapi belum paling sederhana ✂️'];return[1]}
+ if(N==0){if(a==0&&w==W)return[1];return[2,'Nilainya benar. Tulis sebagai bilangan bulat saja.']}
+ if(w==W&&a==N&&d==D)return[1];if(a>=d)return[2,'Nilainya benar. Ubah menjadi pecahan campuran ya.'];return[2,'Nilainya benar, tapi belum paling sederhana ✂️']}
+function paint(){let xp=0,done=0;ids.forEach(([id])=>{const s=st.it[id];if(s&&s.ok){xp+=s.xp;done++}});LT.forEach((_,i)=>{const s=st.it['L'+i];if(s&&s.ok){xp+=10;done++}});
+ const rk=RK.filter(r=>xp>=r[0]).pop(),pc=Math.min(100,done/tot*100);
+ $('#rk').textContent=rk[2]+' '+rk[1];$('#xp').textContent=xp+' poin';$('#fl').style.width=pc+'%';$('#ck').style.left=pc+'%';
+ R.forEach((r,ri)=>{let ok=r[3].length,c=0;ids.forEach(([id,i])=>{if(i==ri&&st.it[id]&&st.it[id].ok)c++});if(ri==0)LT.forEach((_,i)=>{ok++;if(st.it['L'+i]&&st.it['L'+i].ok)c++});$('#r'+ri).classList.toggle('done',c==ok)});
+ const nm=st.nm.trim()||'Nama belum diisi';$('#cn').textContent=nm;
+ $('#cr').textContent=done==tot?`Selamat! Semua resep selesai dengan gelar ${rk[2]} ${rk[1]} dan ${xp} poin.`:`Gelar sementara: ${rk[2]} ${rk[1]} dengan ${xp} poin. Resep selesai: ${done} dari ${tot} soal.`;
+ $('#rs').value=`E-LKPD Dapur Pecahan\nNama: ${nm}\nKelas: ${st.kl||'-'}\nSoal benar: ${done}/${tot}\nPoin: ${xp}\nGelar: ${rk[1]}\nSulit: ${st.rf.a||'-'}\nTips: ${st.rf.b||'-'}`}
+function lock(el){el.classList.add('ok');el.querySelectorAll('input,.ck,.hn').forEach(x=>x.disabled=true)}
+ids.forEach(([id],i)=>{const s=st.it[id];if(s&&s.ok){const el=$('#'+id),q=items[i],[W,N,D]=q[2];el.querySelector('.w1').value=W||'';el.querySelector('.a').value=N||'';el.querySelector('.b').value=N?D:'';lock(el);const f=el.querySelector('.fb');f.className='fb ok';f.textContent='Benar! +'+s.xp+' poin'}});
+$('#app').addEventListener('click',e=>{const el=e.target.closest('.q');if(!el)return;const i=ids.findIndex(x=>x[0]==el.id),q=items[i],f=el.querySelector('.fb');st.it[el.id]=st.it[el.id]||{xp:10};
+ if(e.target.classList.contains('hn')){st.it[el.id].xp=5;f.className='fb hn';f.textContent='💡 '+q[3];save()}
+ if(e.target.classList.contains('ck')){const w=num(el.querySelector('.w1').value),a=num(el.querySelector('.a').value),b=num(el.querySelector('.b').value);
+  if(a>0&&!b){f.className='fb no';f.textContent='Isi penyebutnya (kotak bawah) dulu.';return}
+  const r=judge(q,w,a,b);
+  if(r[0]==1){st.it[el.id].ok=1;lock(el);f.className='fb ok';f.textContent=OK[i%5]+' +'+st.it[el.id].xp+' poin';boom(e.target);paint()}
+  else{f.className='fb no';f.textContent=r[0]==2?r[1]:NO[Math.floor(Math.random()*3)]}save()}});
+document.querySelectorAll('.rf textarea').forEach(t=>{t.value=st.rf[t.dataset.k]||'';t.oninput=()=>{st.rf[t.dataset.k]=t.value;save();paint()}});
+// Lab Kue
+let L={d:4,s:new Set()};
+function lab(){const k=LT.findIndex((_,i)=>!(st.it['L'+i]&&st.it['L'+i].ok)),B=$('#lab');
+ if(k<0){B.innerHTML='<div class="tg">🎂 Lab Kue selesai! Kamu hebat memotong kue.</div>';return}
+ const d=L.d;let p='';for(let i=0;i<d;i++){const a0=-Math.PI/2+i/d*6.2832,a1=-Math.PI/2+(i+1)/d*6.2832,P=(a,r)=>[(115+r*Math.cos(a)).toFixed(1),(115+r*Math.sin(a)).toFixed(1)];const x0=P(a0,105),x1=P(a1,105);p+=`<path data-i="${i}" d="M115 115L${x0}A105 105 0 0 1 ${x1}Z" fill="${L.s.has(i)?'#f06292':'var(--cr)'}"/>`}
+ B.innerHTML=`<svg viewBox="0 0 230 230" role="img" aria-label="Kue dibagi ${d} bagian">${p}</svg><div class="ctl"><div class="tg">Misi ${k+1}/3: potong kue jadi <b>${LT[k][1]}</b> bagian, lalu warnai <b>${LT[k][0]}</b> bagian. Itu pecahan ${fr(LT[k][0],LT[k][1])}</div><div class="cnt"><button class="g" id="dm" aria-label="Kurangi bagian">−</button><span>${d} bagian</span><button class="g" id="dp" aria-label="Tambah bagian">+</button></div><div>Kuemu sekarang: ${L.s.size?fr(L.s.size,d):'belum ada warna'}</div><button id="lc">Cek kue ✔</button><div class="fb" id="lf" style="display:none"></div></div>`;
+ B.querySelector('svg').onclick=e=>{const t=e.target.closest('path');if(!t)return;const i=+t.dataset.i;L.s.has(i)?L.s.delete(i):L.s.add(i);lab()};
+ $('#dm').onclick=()=>{if(L.d>2){L.d--;L.s.clear();lab()}};$('#dp').onclick=()=>{if(L.d<12){L.d++;L.s.clear();lab()}};
+ $('#lc').onclick=e=>{const f=$('#lf');f.style.display='block';if(L.d==LT[k][1]&&L.s.size==LT[k][0]){st.it['L'+k]={ok:1,xp:10};save();boom(e.target);L={d:4,s:new Set()};paint();lab()}else{f.className='fb no';f.textContent=L.d!=LT[k][1]?'Jumlah potongan belum sesuai. Lihat penyebutnya.':'Jumlah bagian berwarna belum sesuai. Lihat pembilangnya.'}}}
+lab();
+$('#nm').value=st.nm;$('#kl').value=st.kl;$('#nm').oninput=e=>{st.nm=e.target.value;save();paint()};$('#kl').oninput=e=>{st.kl=e.target.value;save();paint()};
+$('#pr').onclick=()=>{document.body.classList.add('pc');print();document.body.classList.remove('pc')};
+$('#cp').onclick=()=>{const t=$('#rs');t.select();try{navigator.clipboard.writeText(t.value);document.execCommand&&document.execCommand('copy')}catch(e){}$('#cp').textContent='✅ Tersalin'};
+paint();
+</script></body></html>
